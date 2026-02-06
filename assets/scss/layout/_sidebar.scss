@@ -1,0 +1,105 @@
+@use "../abstracts/variables" as vars;
+
+// 1. Кнопка-бургер (видна только на мобилках)
+.mobile-nav-toggle {
+    position: fixed;
+    right: 15px;
+    top: 15px;
+    z-index: 9999;
+    width: 40px;
+    height: 40px;
+    background: vars.$color-primary;
+    color: vars.$color-white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.4s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    &.bx-x {
+        background: vars.$color-accent; // Цвет меняется при закрытии, если хочешь
+    }
+}
+
+// 2. Основная навигация
+#brand-nav {
+    background: vars.$color-white;
+    border-radius: 24px;
+    padding: 8px 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    z-index: 1050;
+    transition: all 0.4s ease;
+
+    // --- ДЕСТКОПНАЯ ВЕРСИЯ ---
+    @media (min-width: 992px) {
+        position: sticky;
+        top: 30px;
+        margin-left: -24px;
+        display: block !important;
+    }
+
+    // --- МОБИЛЬНАЯ ВЕРСИЯ (ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ) ---
+    @media (max-width: 991px) {
+        position: fixed;
+        top: 0;
+        right: -100%; // Спрятано
+        width: 280px;
+        height: 100vh;
+        border-radius: 0; // На весь экран скругление не нужно
+        margin: 0;
+        padding: 60px 20px 20px 20px;
+        z-index: 9998;
+        overflow-y: auto;
+
+        &.nav-active {
+            right: 0; // Показываем
+        }
+    }
+
+    // Твои настройки списка
+    .nav {
+        li {
+            border-bottom: 1px solid vars.$color-light-alt;
+            width: 100%;
+            font-weight: 500;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            a {
+                padding: 15px 10px;
+                color: vars.$color-text;
+                font-family: vars.$font-primary;
+                text-decoration: none;
+                text-transform: uppercase;
+                font-size: 14px;
+                display: block;
+                transition: 0.001s ease;
+                // letter-spacing: 0.02em;
+
+                &.active, &:hover {
+                    color: vars.$color-primary;
+                    font-weight: 700;
+                    background: transparent;
+                }
+            }
+        }
+    }
+}
+
+// Затемнение контента при открытом меню
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9997;
+    display: none;
+    
+    &.active {
+        display: block;
+    }
+}

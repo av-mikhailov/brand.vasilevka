@@ -1,0 +1,48 @@
+@use "../abstracts/variables" as vars;
+
+.brand-section {
+    background: vars.$color-white;
+    border-radius: vars.$radius-main;
+    padding: 40px;
+    margin-bottom: 40px; // Пробел между секциями
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); // Легкая тень
+    margin-left: 24px;
+
+    h2 {
+        font-size: 36px;
+        margin-bottom: 24px;
+        font-weight: 400;
+        color: vars.$color-text;
+    }
+
+    h4 {
+        margin-top: 30px;
+        font-family: vars.$font-header;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 991px) {
+        margin-left: 0px;
+    }
+}
+
+// Контейнер внутри секции для лого или доп. инструментов
+.hulu-style-container {
+    margin-top: 30px;
+    position: relative;
+
+    .download-link {
+        color: vars.$color-primary;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 12px;
+        text-decoration: none;
+        letter-spacing: 1px;
+        border-bottom: 2px solid vars.$color-primary;
+    }
+}

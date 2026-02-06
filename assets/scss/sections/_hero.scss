@@ -1,0 +1,50 @@
+@use '../abstracts/variables' as vars; 
+
+.hero {
+    margin: 0 0 80px 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    // background: url('/assets/img/hero-bg-3.jpg') center center no-repeat;
+    background-size: cover;
+    position: relative;
+    color: vars.$color-light;
+
+    .hero-overlay {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+    }
+
+    h1 {
+        font-size: 48px; // В вебе на фоне можно и покрупнее
+        margin-top: 10px;
+        span {
+            font-size: 24px;
+            font-weight: 400;
+            display: block;
+            opacity: 0.9;
+        }
+    }
+
+    .hero-subtitle {
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 14px;
+        color: vars.$color-primary;
+        margin-top: 24px;
+    }
+
+    .btn-scroll {
+        font-size: 40px;
+        color: vars.$color-white;
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: 0.3s;
+        &:hover { color: vars.$color-primary; }
+    }
+}

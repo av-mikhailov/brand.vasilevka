@@ -1,0 +1,31 @@
+@use "../abstracts/variables" as vars;
+
+body {
+    background-color: vars.$color-light;
+}
+
+hr {
+    border-color: rgba(145, 122, 90, 0.8) !important;
+}
+
+.content-column {
+    background-color: vars.$color-light-alt;
+}
+
+.content-padding {
+    padding: 40px; // Отступ только для карточек, не для Hero
+    
+    @media (max-width: 991px) {
+        padding: 20px;
+    }
+}
+
+.mobile-header {
+    background: vars.$color-white;
+    padding: 15px 20px;
+    border-bottom: 1px solid vars.$color-light-alt;
+    z-index: 1050;
+
+    .mobile-logo-text { font-family: vars.$font-header; font-weight: bold; }
+    .navbar-toggler { border: none; font-size: 28px; padding: 0; }
+}

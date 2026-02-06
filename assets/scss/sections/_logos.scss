@@ -1,0 +1,120 @@
+@use "../abstracts/variables" as vars;
+
+// Карточка варианта логотипа
+.logo-variant-card {
+    background: vars.$color-white;
+    border-radius: 20px;
+    padding: 24px;
+    height: 100%;
+    border: 1px solid vars.$color-light-alt;
+    // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease-in-out;
+
+    // &:hover {
+    //     transform: translateY(-5px);
+    //     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    // }
+
+    // Контейнер для самой картинки
+    .logo-preview {
+        height: 200px; // Фиксированная высота для превью
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        overflow: hidden; // Чтобы гигантские картинки не вылезали
+        padding: 30px;
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; // Сохраняет пропорции и вписывает в блок
+            display: block;
+        }
+
+        // Цвета подложек
+        &.primary-bg { background-color: #f9f9f9; }
+        &.dark-bg { background-color: vars.$color-text; }
+        &.light-bg { 
+            background-color: vars.$color-white; 
+            border: 1px dashed vars.$color-light-alt;
+        }
+    }
+
+    h5 {
+        font-family: vars.$font-header;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        color: vars.$color-text;
+    }
+
+    p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-bottom: 0;
+    }
+}
+
+// Блок с информацией (Охранное поле)
+.info-box {
+    background: #fdfdfd;
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid vars.$color-light-alt;
+
+    h3 {
+        font-family: vars.$font-header;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .safe-zone-demo {
+        background: white;
+        border: 2px dashed vars.$color-primary;
+        color: vars.$color-primary;
+        padding: 20px;
+        border-radius: 12px;
+        display: flex; 
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;    // Чтобы ничего не вылетало
+        width: 100%;         // Растягивается на всю колонку
+        max-width: 500px;    // Но не шире 500px (чтобы не было огромным на десктопе)
+        margin: 0 auto;      // Центровка в колонке
+        aspect-ratio: 16 / 9; // Делаем блок аккуратным прямоугольником
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; // Вписывает твою гигантскую схему в рамки
+        }
+
+        // Визуализация "полей" через псевдоэлементы
+        &::after {
+            content: 'Охранная зона';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            opacity: 0.5;
+        }
+    }
+
+    @media (max-width: 768px) {
+        padding: 24px;
+            
+        .safe-zone-demo {
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+    }
+}

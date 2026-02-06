@@ -1,0 +1,59 @@
+@use "../abstracts/variables" as vars;
+
+// Большая кнопка
+.btn-brand-primary {
+    display: inline-flex;    // Включаем флекс
+    align-items: center;     // Центрируем иконку и текст по вертикали
+    justify-content: center; // Центрируем контент внутри
+    gap: 10px;               // Расстояние между иконкой и текстом
+    
+    padding: 6px 24px;
+    background-color: vars.$color-primary; 
+    color: vars.$color-white;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s ease;
+
+    i {
+        font-size: 1.2rem;   // Размер иконки
+        line-height: 0;      // Обнуляем высоту строки иконки, чтобы она не давила вниз
+        display: block;      // Делаем блоком для точного позиционирования
+    }
+
+    &:hover {
+        background-color: vars.$color-accent; 
+        color: vars.$color-white;
+    }
+
+    @media (max-width: 1199px) {
+        font-size: 14px;
+    }
+}
+
+// Маленькая кнопка (в карточках лого)
+.btn-download-sm {
+    display: inline-flex;    // Тоже флекс
+    align-items: center;
+    gap: 6px;
+    
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: vars.$color-text;
+    border: 1px solid vars.$color-light-alt;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+
+    i {
+        font-size: 14px;
+        line-height: 0;
+    }
+
+    &:hover {
+        background-color: vars.$color-primary;
+        color: vars.$color-white;
+    }
+}

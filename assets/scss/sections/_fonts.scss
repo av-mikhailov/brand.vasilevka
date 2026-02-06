@@ -1,0 +1,195 @@
+@use "../abstracts/variables" as vars;
+
+// 1. Основные карточки
+.font-card {
+    background: vars.$color-white;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid vars.$color-light-alt;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 100%;
+
+    // &:hover {
+    //     transform: translateY(-3px);
+    //     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    //     border-color: vars.$color-primary;
+    // }
+
+    // Линия-разделитель между превью и описанием на больших экранах
+    .border-end {
+        border-right: 1px solid #f0f0f0 !important;
+        @media (max-width: 991px) {
+            border-right: none !important;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+        }
+    }
+
+    h3.vetrino {
+        font-family: 'Vetrino', serif;
+    }
+    h3.montserrat {
+        font-family: 'Montserrat', sans-serif;
+    }
+    h3.philosopher {
+        font-family: 'Philosopher', sans-serif;
+    }
+    h3.lora {
+        font-family: 'Lora', serif;
+    };
+}
+
+// 2. Превью шрифтов
+.font-preview {
+    font-size: 70px;
+    line-height: 1;
+    color: vars.$color-primary;
+    
+    &.vetrino { font-family: 'Vetrino', serif;}
+    &.philosopher { font-family: 'Philosopher', sans-serif; }
+    &.lora { font-family: 'Lora', serif; }
+    &.montserrat { font-family: 'Montserrat', sans-serif;}
+
+    @media (max-width: 500px) {
+        font-size: 80px;
+    }
+}
+
+// 3. Бейджи
+.font-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(vars.$color-primary, 0.1);
+    color: vars.$color-primary;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+
+    &.secondary {
+        background: #f5f5f5;
+        color: #888;
+    }
+    &.accent-gold {
+        background: rgba(145, 122, 90, 0.1);
+        color: #917A5A;
+    }
+}
+
+// 4. Начертания (Weights)
+.font-weights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+    
+    span {
+        font-size: 13px;
+        color: #999;
+        
+        &.f-bold { font-weight: 700; color: vars.$color-text; }
+        &.f-medium { font-weight: 500; color: vars.$color-text; }
+        &.f-italic { font-style: italic; }
+        &.f-regular { color: vars.$color-text; }
+    }
+}
+
+// 5. Блок правил применения (Typography Rules)
+.info-box {
+    margin-top: 40px;
+    
+    .rule-item {
+        h6 {
+            letter-spacing: 0.3px;
+            font-size: 12px;
+        }
+
+        .rule-description {
+            // background: vars.$color-white;
+            // padding: 16px;
+            // border: 1px solid vars.$color-light-alt;
+            // border-radius: 16px;
+            border-left: 2px solid #c5c5c5;
+            padding-left: 12px;
+            margin-top: 12px;
+        }
+    }
+}
+
+// Вспомогательные классы для заголовков внутри карточек
+// h3.vetrino { font-family: 'Vetrino', serif; font-size: 2.2rem; }
+// h3.montserrat { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+
+
+
+// старая версия
+// @use "../abstracts/variables" as vars;
+
+// .font-main-display {
+//     display: flex;
+//     align-items: center;
+//     gap: 30px;
+//     padding: 30px;
+//     background: #f8f9fa;
+//     border-radius: 20px;
+
+//     .display-char {
+//         font-size: 80px;
+//         font-weight: 700;
+//         line-height: 1;
+//         color: vars.$color-primary;
+//         font-family: vars.$font-header;
+//     }
+
+//     h4 {
+//         font-size: 24px;
+//         margin-bottom: 5px;
+//         font-weight: 700;
+//     }
+// }
+
+// .font-specimen-card {
+//     background: vars.$color-white;
+//     border: 1px solid vars.$color-light-alt;
+//     border-radius: 20px;
+//     padding: 10px 30px;
+
+//     .specimen-row {
+//         padding: 25px 0;
+//         display: flex;
+//         flex-direction: column;
+//         gap: 10px;
+
+//         .weight-label {
+//             font-size: 12px;
+//             text-transform: uppercase;
+//             letter-spacing: 1px;
+//             color: vars.$color-primary;
+//             font-weight: 700;
+//         }
+
+//         .alphabet {
+//             font-size: 1.25rem;
+//             word-break: break-all;
+//             color: vars.$color-text;
+//         }
+//     }
+// }
+
+// // Чтобы на мобилках алфавит не ломал верстку
+// @media (max-width: 576px) {
+//     .font-main-display {
+//         flex-direction: column;
+//         text-align: center;
+//         .display-char { font-size: 60px; }
+//     }
+//     .font-specimen-card {
+//         padding: 10px 15px;
+//         .alphabet { font-size: 1rem; }
+//     }
+// }
