@@ -21,17 +21,65 @@
 </head>
 <body>
 
-<section id="hero" class="hero d-flex align-items-center justify-content-center">
+<section id="hero" class="hero">
+    <!-- Фоновое видео (с фоллбэком на фото) -->
+    <video class="hero-video" autoplay loop muted playsinline poster="assets/img/hero-bg-2.jpg">
+        <source src="assets/img/hero-bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- Затемнение фона -->
     <div class="hero-overlay"></div>
-    <div class="container text-center position-relative" data-aos="fade-up">
-        <h1>Брендбук Библиотеки им. И. И. Василёва</h1>
-        <p class="hero-subtitle">- Наш фирменный стиль -</p>
+
+    <!-- Декоративная чертёжная сетка -->
+    <div class="hero-grid-lines" aria-hidden="true">
+        <div class="line-v"></div>
+        <div class="line-v"></div>
+        <div class="line-v"></div>
+        <div class="line-v"></div>
+        <div class="line-v"></div>
+        <div class="line-h"></div>
     </div>
+
+    <!-- Позиционированный по центру блок с логотипом и заголовком -->
+    <div class="hero-content" data-aos="fade-up">
+        <div class="hero-brand">
+            <img src="assets/img/logo-main-alt.png" alt="Библиотека им. И. И. Василёва" class="hero-logo">
+            <div class="hero-titles">
+                <h1 class="hero-title">Брендбук</h1>
+                <p class="hero-subtitle">Историко-краеведческой библиотеки<br>им. И. И. Василёва</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Нижняя панель навигации (4 карточки с анимацией стрелок) -->
+    <nav class="hero-nav" data-aos="fade-up" data-aos-delay="200">
+        <a href="#about" class="hero-nav-card">
+            <span class="card-arrow"><i class="bx bx-arrow-up-right-stroke"></i></span>
+            <span class="card-title">О бренде</span>
+        </a>
+        <a href="#logo" class="hero-nav-card">
+            <span class="card-arrow"><i class='bx bx-arrow-up-right-stroke'></i></span>
+            <span class="card-title">Логотип</span>
+        </a>
+        <a href="#fonts" class="hero-nav-card">
+            <span class="card-arrow"><i class='bx bx-arrow-up-right-stroke'></i></span>
+            <span class="card-title">Типографика</span>
+        </a>
+        <a href="#colors" class="hero-nav-card">
+            <span class="card-arrow"><i class='bx bx-arrow-up-right-stroke'></i></span>
+            <span class="card-title">Цветовая палитра</span>
+        </a>
+    </nav>
+
+    <!-- Мобильный индикатор скролла -->
+    <a href="#about" class="hero-scroll-hint" aria-label="Прокрутить к первому разделу">
+        <i class='bx bx-chevron-down'></i>
+    </a>
 </section>
 
 <i class="mobile-nav-toggle d-lg-none bx bx-menu"></i>
 
-<div class="container mt-5">
+<div class="container mt-5 pt-5">
     <div class="row">
        <aside class="col-lg-2">
             <nav id="brand-nav" class="sticky-top">
@@ -611,6 +659,11 @@
         <p class="copyright">© <span id="current-year"></span> Все права защищены</p>
     </div>
 </footer>
+
+<!-- Кнопка "Наверх" -->
+<a href="#hero" id="backToTop" class="back-to-top" aria-label="Вернуться наверх">
+    <i class='bx bx-arrow-up-stroke'></i>
+</a>
 
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/aos/aos.js"></script>

@@ -1,0 +1,46 @@
+@use '../abstracts/variables' as vars;
+
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(30, 27, 24, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: vars.$color-white;
+    font-size: 1.8rem;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    
+    // Начальное состояние: скрыта и смещена вниз
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    // Класс, который будет добавлять JS при скролле
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    &:hover {
+        background: vars.$color-primary;
+        border-color: vars.$color-primary;
+    }
+
+    @media (max-width: 768px) {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 42px;
+        height: 42px;
+        font-size: 1.3rem;
+    }
+}

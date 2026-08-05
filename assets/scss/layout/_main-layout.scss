@@ -1,5 +1,9 @@
 @use "../abstracts/variables" as vars;
 
+html {
+    scroll-behavior: smooth !important;
+}
+
 body {
     background-color: vars.$color-light;
 }
